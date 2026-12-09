@@ -1,0 +1,17 @@
+public class jeuDeDames {
+
+    static final int TAILLEPLATEAU = 10;
+    static final int NBPIECES = 40;
+
+    public static int[][] creePlateau (int longueur){
+
+        
+    }
+
+
+
+
+    public static void main(String[] args){
+
+    }
+}
