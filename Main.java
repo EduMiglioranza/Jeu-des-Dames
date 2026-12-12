@@ -41,18 +41,10 @@ public class Main {
 
        for (int ligne = 0; ligne < TAILLETABLEAU; ligne++) {
           for (int colonne = 0; colonne < TAILLETABLEAU; colonne++) {
-             if (ligne % 2 == 0) {
-                if (colonne % 2 == 0) {
-                   plateau[ligne][colonne] = 'C';
-                } else {
-                   plateau[ligne][colonne] = 'F';
-                }
-             } else {
-                if (colonne % 2 != 0) {
-                   plateau[ligne][colonne] = 'C';
-                } else {
-                   plateau[ligne][colonne] = 'F';
-                }
+             if ((ligne + colonne) % 2 == 0){
+                plateau[ligne][colonne] = 'C';
+             }else{
+                plateau[ligne][colonne] = 'F';
              }
           }
        }
@@ -131,51 +123,49 @@ public class Main {
 
 
     public static boolean deplacementPossible(char[][] plateau, int ligne, int colonne) {
-       int direction = 0;
        char piece = plateau[ligne][colonne];
 
        if(Character.isLowerCase(piece)) {
 
-          if (piece == 'b') {
-             direction = HAUT_GAUCHE[0];
-          } else {
-             direction = BAS_GAUCHE[0];
-          }
-
-          return (estDansLePlateau(ligne + direction, colonne + 1)
-                && plateau[ligne + direction][colonne + 1] == 'F')
-                || (estDansLePlateau(ligne + direction, colonne - 1)
-                && plateau[ligne + direction][colonne - 1] == 'F');
+        if (piece == 'b') {
+            return trouverValCase(plateau, ligne, colonne, HAUT_GAUCHE) == 'F'
+                || trouverValCase(plateau, ligne, colonne, HAUT_DROITE) == 'F';
+        }else{
+            return trouverValCase(plateau, ligne, colonne, BAS_GAUCHE) == 'F'
+                || trouverValCase(plateau, ligne, colonne, BAS_DROITE) == 'F';
+        } 
 
        }else{
-          return (estDansLePlateau(ligne + 1, colonne + 1) && trouverValCase(plateau,ligne,colonne,BAS_DROITE) == 'F')
-                || (estDansLePlateau(ligne + 1, colonne - 1) && trouverValCase(plateau,ligne,colonne,BAS_GAUCHE) == 'F')
-                || (estDansLePlateau(ligne - 1, colonne + 1) && trouverValCase(plateau,ligne,colonne,HAUT_DROITE) == 'F')
-                || (estDansLePlateau(ligne - 1, colonne - 1) && trouverValCase(plateau,ligne,colonne,HAUT_GAUCHE) == 'F');
+          return trouverValCase(plateau,ligne,colonne,BAS_DROITE) == 'F'
+            || trouverValCase(plateau,ligne,colonne,BAS_GAUCHE) == 'F'
+            || trouverValCase(plateau,ligne,colonne,HAUT_DROITE) == 'F'
+            || trouverValCase(plateau,ligne,colonne,HAUT_GAUCHE) == 'F';
        }
     }
 
     public static int[] selectionPiece(char[][] plateau, char joueur) {
-       int[] coordPiece = new int[2];
-       int selectionLigne = 0;
-       int selectionColonne = 0;
+       int ligne = 0;
+       int colonne = 0;
+       boolean valide;
 
-       do {
-          System.out.println("Selectionnez un pion : ");
+        do {
+            System.out.println("Selectionnez un pion : ");
 
-          System.out.print("Entrez la valeur de la ligne : ");
-          selectionLigne = saisieCoordonnees();
+            System.out.print("Entrez la valeur de la ligne : ");
+            ligne = saisieCoordonnees();
 
-          System.out.print("Entrez la valeur de la colonne : ");
-          selectionColonne = saisieCoordonnees();
+            System.out.print("Entrez la valeur de la colonne : ");
+            colonne = saisieCoordonnees();
 
-       } while (!estLeBonJoueur(plateau, joueur, selectionLigne, selectionColonne)
-             || !deplacementPossible(plateau, selectionLigne, selectionColonne) || !estDansLePlateau(selectionLigne, selectionColonne));
+            valide =  estDansLePlateau(ligne, colonne) && estLeBonJoueur(plateau, joueur, ligne, colonne)
+                    && deplacementPossible(plateau, ligne, colonne);
+            if (!valide) {
+                System.out.println("Sélectionnez une piece que vous pouvez jouer !");
+            }
+         
+       } while (!valide);
 
-       coordPiece[0] = selectionLigne;
-       coordPiece[1] = selectionColonne;
-
-       return coordPiece;
+       return new int[] {ligne, colonne};
     }
 
 
