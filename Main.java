@@ -1,4 +1,7 @@
 
+import java.lang.reflect.Array;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class Main {
@@ -122,33 +125,73 @@ public class Main {
 	}
 
 
-	public static boolean deplacementPossible(char[][] plateau, int ligne, int colonne) {
+	public static ArrayList<Integer> caseLibresAutour(char[][] plateau, int ligne, int colonne) {
 		char piece = plateau[ligne][colonne];
-
+		ArrayList<Integer> listeDesCasePossibles = new ArrayList<>();
 		if(Character.isLowerCase(piece)) {
 
 			if (piece == 'b') {
-				return trouverValCase(plateau, ligne, colonne, HAUT_GAUCHE) == 'F'
-						|| trouverValCase(plateau, ligne, colonne, HAUT_DROITE) == 'F';
+				if( trouverValCase(plateau, ligne, colonne, HAUT_GAUCHE) == 'F'){
+					listeDesCasePossibles.add(ligne+HAUT_GAUCHE[0]);
+					listeDesCasePossibles.add(colonne+HAUT_GAUCHE[1]);
+				}
+				if(trouverValCase(plateau, ligne, colonne, HAUT_DROITE) == 'F'){
+					listeDesCasePossibles.add(ligne+HAUT_DROITE[0]);
+					listeDesCasePossibles.add(colonne+HAUT_DROITE[1]);
+				}
+
 			}else{
-				return trouverValCase(plateau, ligne, colonne, BAS_GAUCHE) == 'F'
-						|| trouverValCase(plateau, ligne, colonne, BAS_DROITE) == 'F';
+				if(trouverValCase(plateau, ligne, colonne, BAS_GAUCHE) == 'F'){
+					listeDesCasePossibles.add(ligne+BAS_GAUCHE[0]);
+					listeDesCasePossibles.add(colonne+BAS_GAUCHE[1]);
+				}
+				if(trouverValCase(plateau, ligne, colonne, BAS_DROITE) == 'F'){
+					listeDesCasePossibles.add(ligne+BAS_DROITE[0]);
+					listeDesCasePossibles.add(colonne+BAS_DROITE[1]);
+				}
 			}
 
 		}else{
-			return trouverValCase(plateau,ligne,colonne,BAS_DROITE) == 'F'
-					|| trouverValCase(plateau,ligne,colonne,BAS_GAUCHE) == 'F'
-					|| trouverValCase(plateau,ligne,colonne,HAUT_DROITE) == 'F'
-					|| trouverValCase(plateau,ligne,colonne,HAUT_GAUCHE) == 'F';
+			if(trouverValCase(plateau,ligne,colonne,BAS_DROITE) == 'F'){
+				listeDesCasePossibles.add(ligne+BAS_DROITE[0]);
+				listeDesCasePossibles.add(colonne+BAS_DROITE[1]);
+			}
+			if(trouverValCase(plateau,ligne,colonne,BAS_GAUCHE) == 'F'){
+				listeDesCasePossibles.add(ligne+BAS_GAUCHE[0]);
+				listeDesCasePossibles.add(colonne+BAS_GAUCHE[1]);
+			}
+			if(trouverValCase(plateau,ligne,colonne,HAUT_DROITE) == 'F'){
+				listeDesCasePossibles.add(ligne+HAUT_DROITE[0]);
+				listeDesCasePossibles.add(colonne+HAUT_DROITE[1]);
+			}
+			if(trouverValCase(plateau,ligne,colonne,HAUT_GAUCHE) == 'F'){
+				listeDesCasePossibles.add(ligne+HAUT_GAUCHE[0]);
+				listeDesCasePossibles.add(colonne+HAUT_GAUCHE[1]);
+			}
 		}
+
+		return listeDesCasePossibles;
+	}
+
+	public static boolean deplacementPossible(ArrayList<Integer> listeDesCasesDispo){
+		return !listeDesCasesDispo.isEmpty();
 	}
 
 
+	//-- Deplacer piece --\\
+
+	public static void deplacerPiece(char[][] plateau, int departligne, int departColonne, int arriveLigne, int arriveColonne){
+		char pivot = plateau[departligne][departColonne];
+		plateau[departligne][departColonne] = 'F';
+		plateau[arriveLigne][arriveColonne] = pivot;
+	}
+
 	//-- Selection piece --\\
-	public static int[] selectionPiece(char[][] plateau, char joueur) {
+	public static void selectionPiece(char[][] plateau, char joueur) {
 		int ligne = 0;
 		int colonne = 0;
 		boolean valide;
+		ArrayList<Integer> listeDesCasesDispo = new ArrayList<>();
 
 		do {
 			System.out.println("Selectionnez un pion : ");
@@ -159,25 +202,57 @@ public class Main {
 			System.out.print("Entrez la valeur de la colonne : ");
 			colonne = saisieCoordonnees();
 
+			listeDesCasesDispo = caseLibresAutour(plateau,ligne,colonne);
+
 			valide =  estDansLePlateau(ligne, colonne) && estLeBonJoueur(plateau, joueur, ligne, colonne)
-					&& deplacementPossible(plateau, ligne, colonne);
+					&& deplacementPossible(listeDesCasesDispo);
+
 			if (!valide) {
 				System.out.println("Sélectionnez une piece que vous pouvez jouer !");
 			}
 
 		} while (!valide);
 
-		return new int[] {ligne, colonne};
+		int choix = 0;
+
+		switch (listeDesCasesDispo.size()){
+			case 8:
+				System.out.println("Choissisez une direction :" +
+						"\n1 - Haut Droite" +
+						"\n2 - Haut Gauche" +
+						"\n3 - Bas Droite" +
+						"\n4 - Bas Gauche");
+				do {
+					System.out.print("\nVotre choix : ");
+					choix = sc.nextInt();
+				}while (choix > 1 || choix < 4);
+				switch (choix){
+					case 1: deplacerPiece(plateau, ligne, colonne, HAUT_DROITE[0],HAUT_DROITE[1]);
+					break;
+					case 2: deplacerPiece(plateau, ligne, colonne, HAUT_GAUCHE[0], HAUT_GAUCHE[1]);
+					break;
+					case 3: deplacerPiece(plateau, ligne, colonne, BAS_DROITE[0], BAS_DROITE[1]);
+					break;
+					case 4: deplacerPiece(plateau,ligne,colonne,BAS_GAUCHE[0],BAS_GAUCHE[1]);
+					break;
+				}
+				break;
+//			case 6:
+//				if()
+		}
 	}
 
-	//-- Deplacer piece --\\
 
-	public static void deplacerPiece(char[][] plateau, int departligne, int departColonne, int arriveLigne, int arriveColonne){
-		char pivot = plateau[departligne][departColonne];
-		plateau[departligne][departColonne] = 'F';
-		plateau[arriveLigne][arriveColonne] = pivot;
-	}
 
 	//-- Gestion déplacement --\\
-	
+
+//	public static void gestionDeplacement (char[][]plateau, char joueur){
+//		int[] coordsPieceSelct = selectionPiece(plateau,joueur);
+//		char pieceSelectionnee = plateau[coordsPieceSelct[0]][coordsPieceSelct[1]];
+//		if (Character.isLowerCase(pieceSelectionnee)){
+//			if(pieceSelectionnee == 'n'){
+//				if (trouverValCase())
+//			}
+//		}
+//	}
 }
