@@ -174,7 +174,7 @@ public static void deplacerPiece(char[][] plateau, int departligne, int departCo
 }
 
 //-- Selection piece --\\
-public static void selectionPiece(char[][] plateau, char joueur) {
+public static void GestionDeplacement(char[][] plateau, char joueur) {
 	int ligne = 0;
 	int colonne = 0;
 	boolean valide;
@@ -308,17 +308,4 @@ public static void selectionPiece(char[][] plateau, char joueur) {
 	}
 }
 
-
-
-//-- Gestion déplacement --\\
-
-//	public static void gestionDeplacement (char[][]plateau, char joueur){
-//		int[] coordsPieceSelct = selectionPiece(plateau,joueur);
-//		char pieceSelectionnee = plateau[coordsPieceSelct[0]][coordsPieceSelct[1]];
-//		if (Character.isLowerCase(pieceSelectionnee)){
-//			if(pieceSelectionnee == 'n'){
-//				if (trouverValCase())
-//			}
-//		}
-//	}
 }
