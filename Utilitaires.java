@@ -3,17 +3,17 @@ import java.util.List;
 
 public class Utilitaires {
     
-    public static int saisieCoordonnees() {
+    public static int saisieEntier(int vMin, int vMax) {
         int valeur = 0;
         boolean valide = false;
 
         while (!valide) {
             if (Constantes.sc.hasNextInt()) {
                 valeur = Constantes.sc.nextInt();
-                if (valeur >= 1 && valeur <= 10) {
+                if (valeur >= vMin && valeur <= vMax) {
                     valide = true;
                 }else{
-                    System.out.println("Valeur invalide, entrez un nombre entre 1 et 10 : ");
+                    System.out.println("Valeur invalide, entrez un nombre entre " + vMin + " et " + vMax + " : ");
                 }
             }else{
                 Constantes.sc.next();
@@ -21,7 +21,7 @@ public class Utilitaires {
             }
         }
 
-	    return valeur-1;
+	    return valeur;
     }
 
     public static boolean estDansLePlateau(int ligne, int colonne) {
@@ -115,8 +115,24 @@ public class Utilitaires {
         return !listeDesCasesDispo.isEmpty();
     }
 
+    public static String nomDirection (int[] coordonnees){
+        
+        String direction;
 
-    //-- Deplacer piece --\\
+        if (coordonnees[0] == -1) {
+            direction = "Haut";
+        }else{
+            direction = "Bas";
+        }
+
+        if (coordonnees[1] == -1) {
+            direction += " Gauche";
+        }else{
+            direction += " Droite";
+        }
+
+        return direction;
+    }
 
     public static void deplacerPiece(char[][] plateau, int departligne, int departColonne, int arriveLigne, int arriveColonne){
 
