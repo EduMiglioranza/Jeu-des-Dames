@@ -195,7 +195,8 @@ public static void deplacerPiece(char[][] plateau, int departligne, int departCo
 	plateau[arriveLigne][arriveColonne] = pivot;
 }
 
-//-- Selection piece --\\
+
+//-- Gestion du déplacement des pièces --\\
 public static void GestionDeplacement(char[][] plateau, char joueur) {
 
 	int ligne = 0;
@@ -348,7 +349,8 @@ public static void GestionDeplacement(char[][] plateau, char joueur) {
 		}
 	
 	} else {
-
+		deplacerPiece(plateau, ligne, colonne, ligne + listeDesCasesDispo.get(0)[0], 
+			colonne + listeDesCasesDispo.get(0)[1]);
 	} 
 			
 }
