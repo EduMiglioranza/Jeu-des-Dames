@@ -353,3 +353,4 @@ public static boolean EstEnnemi(char joueur, char trouverVal) {
 	}
 	return estEnnemi;
 }
+}
