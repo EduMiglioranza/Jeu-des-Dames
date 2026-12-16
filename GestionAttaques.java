@@ -1,3 +1,5 @@
+import java.util.List;
+
 public class GestionAttaques {
 
     //  fonction vérifie si la pièce du joueur est diff de lui
@@ -33,10 +35,9 @@ public class GestionAttaques {
 	public static boolean estPossibleManger(char[][] plateau, int lJoueur, int cJoueur, int[] direction){
 
 		int[] dir = new int[]{direction[0]+1,direction[1]+1};
+
 		if(EstEnnemi(plateau[lJoueur][cJoueur], plateau, lJoueur, cJoueur, direction)
-			&& Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, dir)
-		
-		plateau[lJoueur + direction[0]*2][cJoueur + direction[1]*2] == 'F'){ 
+			&& Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, dir) == 'F'){ 
 			// Vérifie si la case derrière est libre et renvoie true
 			return true;
 		}
@@ -53,35 +54,42 @@ public class GestionAttaques {
 		int[] basD = Constantes.BAS_DROITE;
 		int[] hautG = Constantes.HAUT_GAUCHE;
 		int[] hautD = Constantes.HAUT_DROITE;
-
-		// char valBasG = Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, Constantes.BAS_GAUCHE);
-		// char valBasD =Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, Constantes.BAS_DROITE);
-		// char valHautG = Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, Constantes.HAUT_GAUCHE);
-		// char valHautD = Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, Constantes.HAUT_DROITE);
-
-		boolean[]
 		
+		//dans le main  : do {mangeAuto} while()
 		for (int i = 0; i < 2; i++) {
 			
 			if(estPossibleManger(plateau, lJoueur, cJoueur, basG) && //si possible de manger que dans la direction bas gauche
-			!estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
-			!estPossibleManger(plateau, lJoueur, cJoueur, hautD) && 
-			!estPossibleManger(plateau, lJoueur, cJoueur, hautG) ){
+				!estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, hautD) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, hautG) ){
 
-				mangePiece(plateau, lJoueur, cJoueur, basG);
+					mangePiece(plateau, lJoueur, cJoueur, basG);
 			
-			} else if (estPossibleManger(plateau, lJoueur, cJoueur, basD)){
-				mangePiece(plateau, lJoueur, cJoueur, basD);
+			} else if (estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, basG) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, hautD) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, hautG)){
+
+					mangePiece(plateau, lJoueur, cJoueur, basD);
 			
-			} else if(estPossibleManger(plateau, lJoueur, cJoueur, hautD)){
-				mangePiece(plateau, lJoueur, cJoueur, hautD);
+			} else if(estPossibleManger(plateau, lJoueur, cJoueur, hautD) &&
+				!estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, basG) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, hautG)){
+
+					mangePiece(plateau, lJoueur, cJoueur, hautD);
 			
-			} else if(estPossibleManger(plateau, lJoueur, cJoueur, hautG))
-				mangePiece(plateau, lJoueur, cJoueur, hautG);
+			} else if(estPossibleManger(plateau, lJoueur, cJoueur, hautG) &&
+				!estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, basG) && 
+				!estPossibleManger(plateau, lJoueur, cJoueur, hautD)){
+					
+					mangePiece(plateau, lJoueur, cJoueur, hautG);
+			}
 			
 			else {
 				System.out.print("Dans quelle direction souhaitez vous manger ? \nHaut Gauche : HG\nHaut Droit : HD\nBas Gauche : BG\nBas Droit : BD");
-				String dir = sc.nextLine();
+				String dir = Constantes.sc.nextLine();
 				switch (dir) {
 					case "HG":
 						
@@ -91,6 +99,19 @@ public class GestionAttaques {
 						break;
 				}
 			}
+
+			boolean[] dirDispos= new boolean[4];
+			List<int[]> liste = Utilitaires.caseLibresAutour(plateau, lJoueur, cJoueur);
+
+
+			// utiliser fonction qui donne les valeurs cases autour du pion sélectionné
+			// for (int j = 0; j < dirDispos.length; j++) {
+			// 	if(liste.get(j) != 'F'){
+
+			// 	}
+				
+			// }
+
 
 		}
 
