@@ -42,6 +42,8 @@ public class Utilitaires {
         }
     }
 
+
+    //trouver la valeur d'une case aux coordonnées entrées
     public static char trouverValCase(char[][] plateau, int ligne, int colonne, int[]direction){
 
         if(estDansLePlateau(ligne + direction[0] ,colonne + direction[1])){
