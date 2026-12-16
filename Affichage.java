@@ -1,7 +1,5 @@
 public class Affichage {
 
-	static final int TAILLETABLEAU = 10;
-
 	/**
 	 * Affiche le plateau de jeu dans la console avec des repères
 	 * horizontaux et verticaux allant de 1 à 10.
@@ -12,14 +10,14 @@ public class Affichage {
 		System.out.println("\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t");
 		System.out.println("  ┌────────────────────────────────────────┐");
 
-		for (int ligne = 0; ligne < TAILLETABLEAU; ligne++) {
+		for (int ligne = 0; ligne < Constantes.TAILLE_TABLEAU; ligne++) {
 			if (ligne + 1 == 10) {
 				System.out.print((ligne + 1) + "| ");
 			} else {
 				System.out.print((ligne + 1) + " | ");
 			}
 
-			for (int colonne = 0; colonne < TAILLETABLEAU; colonne++) {
+			for (int colonne = 0; colonne < Constantes.TAILLE_TABLEAU; colonne++) {
 				if (plateau[ligne][colonne] == 'F') {
 					System.out.print("-");
 				} else if (plateau[ligne][colonne] == 'b') {
