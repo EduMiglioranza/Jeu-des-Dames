@@ -2,7 +2,7 @@ import java.util.List;
 
 public class DeplacementJoueur {
 
-    public static void gestionDeplacement(char[][] plateau, char joueur) {
+	public static void gestionDeplacement(char[][] plateau, char joueur) {
 
 		int ligne = 0;
 		int colonne = 0;
@@ -41,11 +41,11 @@ public class DeplacementJoueur {
 
 			System.out.println("Selectionnez une direction : ");
 			choix = Utilitaires.saisieEntier(1, listeCasesDispo.size()) - 1;
-			
-		} 
 
-		Utilitaires.deplacerPiece(plateau, ligne, colonne, 
+		}
+
+		Utilitaires.deplacerPiece(plateau, ligne, colonne,
 				listeCasesDispo.get(choix)[2], listeCasesDispo.get(choix)[3]);
-				
+
 	}
 }

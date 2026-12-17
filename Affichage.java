@@ -1,48 +1,54 @@
 public class Affichage {
 
-	/**
-	 * Affiche le plateau de jeu dans la console avec des repères
-	 * horizontaux et verticaux allant de 1 à 10.
-	 *
-	 * @param plateau le tableau représentant le damier à afficher.
-	 */
-	public static void afficherPlateau(char[][] plateau) {
-		System.out.println("\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t");
-		System.out.println("  ┌────────────────────────────────────────┐");
+	public static final String RESET = "\u001B[0m";
+	public static final String CLEAR_TERM = "\u001B[2J";
+	public static final String CURSOR_START = "\u001B[H";
+	public static final String FOND_NOIR = "\u001B[40m";
+	public static final String FOND_BLANC = "\u001B[47m";
 
-		for (int ligne = 0; ligne < Constantes.TAILLE_TABLEAU; ligne++) {
-			if (ligne + 1 == 10) {
-				System.out.print((ligne + 1) + "| ");
-			} else {
-				System.out.print((ligne + 1) + " | ");
+	public static final String NOIR = "\u001B[30m";
+	public static final String ROUGE = "\u001B[31m";
+	public static final String VERT = "\u001B[32m";
+	public static final String JAUNE = "\u001B[33m";
+	public static final String BLEU = "\u001B[34m";
+	public static final String MAGENTA = "\u001B[35m";
+	public static final String CIAN = "\u001B[36m";
+	public static final String BLANC = "\u001B[37m";
+
+
+	public static void ansiAffichage (char[][]plateau){
+
+		System.out.println("   1  2  3  4  5  6  7  8  9  10 ");
+
+		for (int l = 0; l < Constantes.TAILLE_TABLEAU; l++) {
+
+			if (l+1 > 9){
+				System.out.print("10");
+			}else{
+				System.out.print((l+1)+" ");
 			}
 
-			for (int colonne = 0; colonne < Constantes.TAILLE_TABLEAU; colonne++) {
-				if (plateau[ligne][colonne] == 'F') {
-					System.out.print("-");
-				} else if (plateau[ligne][colonne] == 'b') {
-					System.out.print("●");
-				} else if (plateau[ligne][colonne] == 'n') {
-					System.out.print("○");
-				} else if (plateau[ligne][colonne] == 'B') {
-					System.out.print("◆");
-				} else if (plateau[ligne][colonne] == 'N') {
-					System.out.print("◇");
+			for (int c = 0; c < Constantes.TAILLE_TABLEAU; c++) {
+				if (plateau[l][c] == 'C') {
+					System.out.print(FOND_BLANC+"   "+RESET);
+				} else if(plateau[l][c] == 'F') {
+					System.out.print(FOND_NOIR+"   "+RESET);
+				} else if (plateau[l][c] == 'b'){
+					System.out.print(BLANC+FOND_NOIR+" ● "+RESET);
+				} else if (plateau[l][c] == 'n') {
+					System.out.print(ROUGE+FOND_NOIR+" ● "+RESET);
+				} else if (plateau[l][c] == 'B') {
+					System.out.print(BLANC+FOND_NOIR+" ◆ "+RESET);
 				} else {
-					System.out.print(" ");
-				}
-
-				if (colonne != 9) {
-					System.out.print("\t");
-				} else {
-					System.out.print("  ");
+					System.out.print(ROUGE+FOND_NOIR+" ◆ "+RESET);
 				}
 			}
 
-			System.out.println("| " + (ligne + 1));
+			System.out.print(" "+(l+1));
+
+			System.out.println();
 		}
-
-		System.out.println("  └────────────────────────────────────────┘");
-		System.out.println("\t1\t2\t3\t4\t5\t6\t7\t8\t9\t10\t");
+		System.out.println("   1  2  3  4  5  6  7  8  9  10 ");
+		System.out.flush();
 	}
 }
