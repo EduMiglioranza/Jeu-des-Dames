@@ -1,21 +1,14 @@
+import java.util.ArrayList;
 import java.util.List;
 
 public class GestionAttaques {
 
     //  fonction vérifie si la pièce du joueur est diff de lui
     public static boolean EstEnnemi(char piece, char[][] plateau, int l, int c, int[] direction) {
-        boolean estEnnemi = false;
-        if (piece == 'b') {
-            if (Utilitaires.trouverValCase(plateau, l, c, direction) == 'n') {
-                estEnnemi = true;
-            }
+        char couleur = Character.toLowerCase(piece) ;
+		char ennemi = Utilitaires.trouverValCase(plateau, l, c, direction) ;
 
-        } else if (piece == 'n') {
-            if (Utilitaires.trouverValCase(plateau, l, c, direction) == 'b') {
-                estEnnemi = true;
-            }
-        }
-        return estEnnemi;
+		return (couleur == 'b' && ennemi == 'n') || couleur == 'n' && ennemi == 'b';
     }
 
 	//vérifie si ennemi et rien derrière pour bouffer
@@ -31,99 +24,100 @@ public class GestionAttaques {
 		Utilitaires.deplacerPiece(plateau, lEnnemi, cEnnemi, lArrivee, cArrivee); // le pion va derrière, la case de l'ennemi devient 'F'
 	}
 
-
+	// Vérifie si la case derrière est libre et renvoie true
 	public static boolean estPossibleManger(char[][] plateau, int lJoueur, int cJoueur, int[] direction){
 
-		int[] dir = new int[]{direction[0]+1,direction[1]+1};
+		int[] derriere = new int[]{direction[0]*2,direction[1]*2};
 
-		if(EstEnnemi(plateau[lJoueur][cJoueur], plateau, lJoueur, cJoueur, direction)
-			&& Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, dir) == 'F'){ 
-			// Vérifie si la case derrière est libre et renvoie true
-			return true;
-		}
-		return false;
+		return EstEnnemi(plateau[lJoueur][cJoueur], plateau, lJoueur, cJoueur, direction)
+				&& Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, derriere) == 'F';
 	}
-
-
-	// if(trouverVal(plateau[][], ligne, colonne,direction[]) == EstEnnemi('B', trouverValCase(plateau[][], ligne, colonne, direction[])))
-	//      mangePiece('B', plateau[][], direction[])
 
 	public static void mangeAuto(char[][] plateau, int lJoueur, int cJoueur){
 		
-		int[] basG = Constantes.BAS_GAUCHE;
-		int[] basD = Constantes.BAS_DROITE;
-		int[] hautG = Constantes.HAUT_GAUCHE;
-		int[] hautD = Constantes.HAUT_DROITE;
-		
 		//dans le main  : do {mangeAuto} while()
-		for (int i = 0; i < 2; i++) {
-			
-			if(estPossibleManger(plateau, lJoueur, cJoueur, basG) && //si possible de manger que dans la direction bas gauche
-				!estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, hautD) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, hautG) ){
+		//alentours[0] = basG, 1 : basD, 2 : hautG, 3 : hautD
+		boolean[] alentours = detectionAlentours(plateau, lJoueur, cJoueur);
+		List<int[]> direction = new ArrayList<>();
+		int cptTrue = 0;
 
-					mangePiece(plateau, lJoueur, cJoueur, basG);
-			
-			} else if (estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, basG) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, hautD) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, hautG)){
-
-					mangePiece(plateau, lJoueur, cJoueur, basD);
-			
-			} else if(estPossibleManger(plateau, lJoueur, cJoueur, hautD) &&
-				!estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, basG) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, hautG)){
-
-					mangePiece(plateau, lJoueur, cJoueur, hautD);
-			
-			} else if(estPossibleManger(plateau, lJoueur, cJoueur, hautG) &&
-				!estPossibleManger(plateau, lJoueur, cJoueur, basD) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, basG) && 
-				!estPossibleManger(plateau, lJoueur, cJoueur, hautD)){
-					
-					mangePiece(plateau, lJoueur, cJoueur, hautG);
-			}
-			
-			else {
-				System.out.print("Dans quelle direction souhaitez vous manger ? \nHaut Gauche : HG\nHaut Droit : HD\nBas Gauche : BG\nBas Droit : BD");
-				String dir = Constantes.sc.nextLine();
-				switch (dir) {
-					case "HG":
-						
-						break;
-				
-					default:
-						break;
+		for (int i = 0; i < alentours.length; i++) {
+			if(alentours[i]) {
+				if(i == 0){
+					direction.add(Constantes.BAS_GAUCHE);
+					cptTrue++;
+				} else if(i == 1) {
+					direction.add(Constantes.BAS_DROITE);
+					cptTrue++;
+				}else if(i == 2) {
+					direction.add(Constantes.HAUT_GAUCHE);
+					cptTrue++;
+				}else {
+					direction.add(Constantes.HAUT_DROITE);
+					cptTrue++;
 				}
 			}
-
-			boolean[] dirDispos= new boolean[4];
-			List<int[]> liste = Utilitaires.caseLibresAutour(plateau, lJoueur, cJoueur);
-
-
-			// utiliser fonction qui donne les valeurs cases autour du pion sélectionné
-			// for (int j = 0; j < dirDispos.length; j++) {
-			// 	if(liste.get(j) != 'F'){
-
-			// 	}
-				
-			// }
-
-
 		}
+		if(cptTrue > 1) {
+			System.out.print("Plusieurs possibilités pour manger : ");
+			for (int j = 0; j < direction.size(); j++) {
+				
+				System.out.println();
+			}
+		} else
+			mangePiece(plateau, lJoueur, cJoueur, direction.get(0));
 
 
-		
+
+		System.out.println("\nBas Gauche : 0 - Bas Droit : 1 - Haut Gauche : 2 - Haut Droit : 3");
+
+		int choix = Utilitaires.saisieEntier(0, 3);
+
+
+		switch (choix){
+			case 0 :
+				if(estPossibleManger(plateau, lJoueur, cJoueur, Constantes.BAS_GAUCHE)){
+					mangePiece(plateau, lJoueur, cJoueur, Constantes.BAS_GAUCHE);
+				}
+				break;
+			case 1 :
+				if(estPossibleManger(plateau, lJoueur, cJoueur, Constantes.BAS_DROITE)){
+					mangePiece(plateau, lJoueur, cJoueur, Constantes.BAS_DROITE);
+				}
+				break;
+			case 2:
+				if(estPossibleManger(plateau, lJoueur, cJoueur, Constantes.HAUT_GAUCHE)){
+					mangePiece(plateau, lJoueur, cJoueur, Constantes.HAUT_GAUCHE);
+				}
+				break;
+			case 3 :
+				if(estPossibleManger(plateau, lJoueur, cJoueur, Constantes.HAUT_DROITE)){
+					mangePiece(plateau, lJoueur, cJoueur, Constantes.HAUT_DROITE);
+				}
+				break;
+		}
 
 	}
 
+	public static boolean[] detectionAlentours(char[][] plateau, int lJoueur, int cJoueur){
+
+		int[][] dir = {Constantes.BAS_GAUCHE,Constantes.BAS_DROITE, Constantes.HAUT_GAUCHE, Constantes.HAUT_DROITE};
+
+
+		boolean[] alentours = new boolean[4];
+
+		for (int i = 0; i < dir.length; i++) {
+			alentours[i] = estPossibleManger(plateau, lJoueur, cJoueur, dir[i]);
+		}
+
+		return alentours;
+	}
+
+
 	//renvoie la couleur du pion si ça en est un, ou vide sinon
 	public static char couleurPion(char[][] plateau, int lJoueur, int cJoueur){
-		if(plateau[lJoueur][cJoueur] == 'b' || plateau[lJoueur][cJoueur] == 'n')
-			return plateau[lJoueur][cJoueur];
+		if(plateau[lJoueur][cJoueur] != 'F')
+			return Character.toLowerCase(plateau[lJoueur][cJoueur]);
 		return ' ';
 	}
 
