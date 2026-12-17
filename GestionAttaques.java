@@ -33,8 +33,30 @@ public class GestionAttaques {
 				&& Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, derriere) == 'F';
 	}
 
+	public static boolean[] detectionAlentours(char[][] plateau, int lJoueur, int cJoueur){
+
+		int[][] dir = {Constantes.BAS_GAUCHE,Constantes.BAS_DROITE, Constantes.HAUT_GAUCHE, Constantes.HAUT_DROITE};
+
+
+		boolean[] alentours = new boolean[4];
+
+		for (int i = 0; i < dir.length; i++) {
+			alentours[i] = estPossibleManger(plateau, lJoueur, cJoueur, dir[i]);
+		}
+
+		return alentours;
+	}
+
+	public static ArrayList<int[]> prises(char[][] plateau, int lJoueur, int cJoueur){
+		//1) vérifier alentours
+		//2) si vrai ou plusieurs regarder toutes les prises renvoie liste paires coordonnées
+		//3) redétecter et continuer
+		//4) compteur et comparer pr trouver le plus grd
+		//5) si ArrayList<ArrayList<int[]>> prises
+	}
+
 	public static void mangeAuto(char[][] plateau, int lJoueur, int cJoueur){
-		
+
 		//dans le main  : do {mangeAuto} while()
 		//alentours[0] = basG, 1 : basD, 2 : hautG, 3 : hautD
 		boolean[] alentours = detectionAlentours(plateau, lJoueur, cJoueur);
@@ -61,7 +83,7 @@ public class GestionAttaques {
 		if(cptTrue > 1) {
 			System.out.print("Plusieurs possibilités pour manger : ");
 			for (int j = 0; j < direction.size(); j++) {
-				
+
 				System.out.println();
 			}
 		} else
@@ -99,26 +121,13 @@ public class GestionAttaques {
 
 	}
 
-	public static boolean[] detectionAlentours(char[][] plateau, int lJoueur, int cJoueur){
-
-		int[][] dir = {Constantes.BAS_GAUCHE,Constantes.BAS_DROITE, Constantes.HAUT_GAUCHE, Constantes.HAUT_DROITE};
 
 
-		boolean[] alentours = new boolean[4];
-
-		for (int i = 0; i < dir.length; i++) {
-			alentours[i] = estPossibleManger(plateau, lJoueur, cJoueur, dir[i]);
-		}
-
-		return alentours;
-	}
-
-
-	//renvoie la couleur du pion si ça en est un, ou vide sinon
-	public static char couleurPion(char[][] plateau, int lJoueur, int cJoueur){
-		if(plateau[lJoueur][cJoueur] != 'F')
-			return Character.toLowerCase(plateau[lJoueur][cJoueur]);
-		return ' ';
-	}
+//	//renvoie la couleur du pion si ça en est un, ou vide sinon
+//	public static char couleurPion(char[][] plateau, int lJoueur, int cJoueur){
+//		if(plateau[lJoueur][cJoueur] != 'F')
+//			return Character.toLowerCase(plateau[lJoueur][cJoueur]);
+//		return ' ';
+//	}
 
 }
