@@ -31,27 +31,27 @@ public class Jeu {
 
 	}
 
-	public static void play(){
-		char[][] plateau = Plateau.creerPlateau();
-		Plateau.initPlacerPieces(plateau);
+	// public static void play(){
+	// 	char[][] plateau = Plateau.creerPlateau();
+	// 	Plateau.initPlacerPieces(plateau);
 
-	}
+	// }
 
-	public static boolean conditionVictoire (){
-		boolean gagne = false;
+	// public static boolean conditionVictoire (){
+	// 	boolean gagne = false;
 
 		
 
-		return gagne;
-	}
+	// 	return gagne;
+	// }
 
-	public static boolean plusDePions (char[][]plateau, char Joueur){
-		boolean perdu = false;
+	// public static boolean plusDePions (char[][]plateau, char Joueur){
+	// 	boolean perdu = false;
 
-		for (int i = 0; i < ; i++) {
+	// 	for (int i = 0; i < ; i++) {
 
-		}
+	// 	}
 
-		return perdu;
-	}
+	// 	return perdu;
+	// }
 }
