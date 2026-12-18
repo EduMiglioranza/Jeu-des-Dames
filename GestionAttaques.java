@@ -16,7 +16,7 @@ public class GestionAttaques {
 		int[] derriere = new int[]{direction[0]*2,direction[1]*2};
 
 		return estEnnemi(plateau[lJoueur][cJoueur], plateau, lJoueur, cJoueur, direction)
-				&& Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, derriere) == 'F';
+				&& Utilitaires.trouverValCase(plateau, lJoueur, cJoueur, derriere) == Constantes.CASE_FONCEE;
 	}
 
 	public static void marquePiece(char[][] plateau, int l, int c){
@@ -27,7 +27,7 @@ public class GestionAttaques {
 			plateau[l][c] = 'M';
 		}
 	}
-	
+
 	public static void demarquePiece(char[][] plateau, int l, int c, char ennemi){
 		if(plateau[l][c] == 'm'){
 			plateau[l][c] = Character.toLowerCase(ennemi);
@@ -38,7 +38,7 @@ public class GestionAttaques {
 	}
 
 
-	public static boolean[] detectionAlentours(char[][] plateau, int lJoueur, int cJoueur){
+	public static boolean[] peutDeplacerManger(char[][] plateau, int lJoueur, int cJoueur){
 
 		int[][] dir = Constantes.DIRECTIONS;
 
@@ -51,30 +51,53 @@ public class GestionAttaques {
 		return alentours;
 	}
 
-	public static ArrayList<int[]> prises(char[][] plateau, int lJoueur, int cJoueur){
-		boolean[] dirEnnemi = detectionAlentours(plateau, lJoueur, cJoueur);
+	public static void mangePiece(char[][] plateau, int l, int c, int[] direction) {
+		int lEnnemi = l + direction[0];
+		int cEnnemi = c + direction[1];
+		int lArrivee = l + 2 * direction[0];
+		int cArrivee = c + 2 * direction[1];
 
-		for (int i = 0; i < dirEnnemi.length; i++) {
-			if(dirEnnemi[i]){
-				marquePiece(plateau, lJoueur, cJoueur);
-			}
-			else{
-				
-			}
-		}
 
-		//1) vérifier alentours
-		//2) si vrai ou plusieurs regarder toutes les prises renvoie liste paires coordonnées
-		//3) redétecter et continuer
-		//4) compteur et comparer pr trouver le plus grd
-		//5) si ArrayList<ArrayList<int[]>> prises
+		Utilitaires.deplacerPiece(plateau, l, c, lEnnemi, cEnnemi); // le pion prend la place de l'ennemi, le départ devient Constantes.CASE_FONCEE
+
+		Utilitaires.deplacerPiece(plateau, lEnnemi, cEnnemi, lArrivee, cArrivee); // le pion va derrière, la case de l'ennemi devient Constantes.CASE_FONCEE
+
 	}
+
+
+	//1) vérifier alentours
+	//2) si vrai ou plusieurs regarder toutes les prises renvoie liste paires coordonnées
+	//3) redétecter et continuer
+	//4) compteur et comparer pr trouver le plus grd
+	//5) si ArrayList<ArrayList<int[]>> prises
+
+//	public static ArrayList<int[]> prises(char[][] plateau, int lJoueur, int cJoueur){
+//		boolean[] dirEnnemi = peutDeplacerManger(plateau, lJoueur, cJoueur);
+//
+////		for (int i = 0; i < dirEnnemi.length; i++) {
+////			if(dirEnnemi[i]){
+////
+////				marquePiece(plateau, lJoueur, cJoueur);
+////			}
+////			else{
+////
+////			}
+////		}
+//
+//		for (int i = 0; i < dirEnnemi.length; i++) {
+//			while(dirEnnemi[i]){
+//				marquePiece(plateau, lJoueur, cJoueur);
+//				lJoueur
+//			}
+////		}
+//
+//	}
 
 //	public static void mangeAuto(char[][] plateau, int lJoueur, int cJoueur){
 //
 //		//dans le main  : do {mangeAuto} while()
 //		//alentours[0] = basG, 1 : basD, 2 : hautG, 3 : hautD
-//		boolean[] alentours = detectionAlentours(plateau, lJoueur, cJoueur);
+//		boolean[] alentours = peutDeplacerManger(plateau, lJoueur, cJoueur);
 //		List<int[]> direction = new ArrayList<>();
 //		int cptTrue = 0;
 //
@@ -140,25 +163,14 @@ public class GestionAttaques {
 //
 ////	//renvoie la couleur du pion si ça en est un, ou vide sinon
 ////	public static char couleurPion(char[][] plateau, int lJoueur, int cJoueur){
-////		if(plateau[lJoueur][cJoueur] != 'F')
+////		if(plateau[lJoueur][cJoueur] != Constantes.CASE_FONCEE)
 ////			return Character.toLowerCase(plateau[lJoueur][cJoueur]);
 ////		return ' ';
 ////	}
 //
 //
 //	//marquer la piece plutot que la manger
-////	public static void mangePiece(char[][] plateau, int l, int c, int[] direction) {
-////		int lEnnemi = l + direction[0];
-////		int cEnnemi = c + direction[1];
-////		int lArrivee = l + 2 * direction[0];
-////		int cArrivee = c + 2 * direction[1];
-////
-////
-////		Utilitaires.deplacerPiece(plateau, l, c, lEnnemi, cEnnemi); // le pion prend la place de l'ennemi, le départ devient 'F'
-////
-////		Utilitaires.deplacerPiece(plateau, lEnnemi, cEnnemi, lArrivee, cArrivee); // le pion va derrière, la case de l'ennemi devient 'F'
-//
-////	}
+	
 //	// Vérifie si la case derrière est libre et renvoie true
 //
 }
